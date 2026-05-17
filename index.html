@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bouw je AI Vastgoed Mentor — Stappenplan (Claude of ChatGPT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EDE2;
+    --bg-elev: #ECE5D5;
+    --ink: #1A1612;
+    --ink-soft: #4A413A;
+    --ink-mute: #8B7F73;
+    --rule: #D8CDB8;
+    --rule-soft: #E4DAC6;
+    --accent: #B8442C;
+    --accent-deep: #8F2E1A;
+    --accent-soft: #F0E0D4;
+    --check: #2D5A3F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist', -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,68,44,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(45,90,63,0.03) 0%, transparent 40%);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    z-index: 0;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.3;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    color: var(--accent);
+  }
+
+  .lead {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 14;
+    font-weight: 300;
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-item .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+
+  .meta-item .value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 60;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+
+  .section-intro {
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: 40px;
+    font-size: 17px;
+  }
+
+  /* LAYERS TABLE */
+  .layers {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .layer-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 140px;
+    gap: 24px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+
+  .layer-row:last-child { border-bottom: none; }
+
+  .layer-row.head {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .layer-row.head .layer-name,
+  .layer-row.head .layer-desc,
+  .layer-row.head .layer-freq {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    font-weight: 400;
+  }
+
+  .layer-name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .layer-name code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-left: 4px;
+    font-weight: 500;
+  }
+
+  .layer-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .layer-freq {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .layer-row { grid-template-columns: 1fr; gap: 8px; }
+    .layer-row.head { display: none; }
+    .layer-freq { text-align: left; }
+  }
+
+  .golden-rule {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2px;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .golden-rule .icon {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent-soft);
+    padding: 4px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .golden-rule strong {
+    color: var(--accent-soft);
+    font-weight: 500;
+  }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+
+  .step:hover { border-color: var(--ink-mute); }
+  .step.open { border-color: var(--accent); }
+
+  .step-head {
+    display: grid;
+    grid-template-columns: 56px 1fr auto auto;
+    gap: 24px;
+    padding: 24px 28px;
+    cursor: pointer;
+    align-items: center;
+    transition: background 0.2s ease;
+  }
+
+  .step-head:hover { background: var(--rule-soft); }
+
+  .step-number {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 144;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    font-feature-settings: "lnum";
+  }
+
+  .step.open .step-number {
+    font-style: italic;
+  }
+
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 24;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .step-time {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .step-toggle {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    color: var(--ink);
+  }
+
+  .step.open .step-toggle {
+    transform: rotate(45deg);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .step-toggle svg { width: 14px; height: 14px; }
+
+  .step-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  .step.open .step-body {
+    max-height: 2400px;
+  }
+
+  .step-body-inner {
+    padding: 0 28px 32px 108px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  @media (max-width: 720px) {
+    .step-head { grid-template-columns: 40px 1fr auto; gap: 16px; padding: 20px; }
+    .step-number { font-size: 28px; }
+    .step-title { font-size: 18px; }
+    .step-time { display: none; }
+    .step-body-inner { padding: 0 20px 24px; grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  .sub-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sub-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .step-body p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+
+  .step-body ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .step-body li {
+    color: var(--ink-soft);
+    font-size: 15px;
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .step-body li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .step-body .quote {
+    background: var(--bg);
+    border-left: 2px solid var(--accent);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .step-body strong { color: var(--ink); font-weight: 600; }
+
+  .step-body code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12.5px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  .tip-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px dashed var(--accent);
+    border-radius: 2px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .tip-box .tip-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-right: 8px;
+    font-weight: 500;
+  }
+
+  .tip-box a {
+    color: var(--accent-deep);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* MATRIX */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) { .matrix { grid-template-columns: 1fr; } }
+
+  .matrix-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 28px;
+  }
+
+  .matrix-card.outside {
+    border-color: var(--accent);
+    border-style: dashed;
+  }
+
+  .matrix-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .matrix-card .matrix-sub {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+
+  .matrix-card ul { list-style: none; }
+
+  .matrix-card li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    line-height: 1.4;
+  }
+
+  .matrix-card li:last-child { border-bottom: none; }
+
+  .matrix-card li::before {
+    content: '◦';
+    color: var(--accent);
+    margin-right: 8px;
+  }
+
+  .matrix-card.outside li::before { content: '⚡'; }
+
+  /* MISTAKES */
+  .mistakes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .mistake {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .mistake-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .mistake h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .mistake p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--rule-soft);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+  .check-item:hover { background: var(--rule-soft); }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: var(--bg);
+  }
+
+  .check-box svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    color: var(--bg);
+  }
+
+  .check-item.checked .check-box {
+    background: var(--check);
+    border-color: var(--check);
+  }
+
+  .check-item.checked .check-box svg { opacity: 1; }
+
+  .check-item.checked .check-label {
+    color: var(--ink-mute);
+    text-decoration: line-through;
+  }
+
+  .check-label {
+    font-size: 15px;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+
+  .progress-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2px;
+  }
+
+  .progress-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(242,237,226,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .progress-count {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* RESOURCES */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .resource-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 28px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s ease;
+    display: block;
+    position: relative;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,22,18,0.08);
+  }
+
+  .resource-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .resource-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .resource-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .resource-link {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .resource-link::after {
+    content: '↗';
+    transition: transform 0.2s ease;
+  }
+
+  .resource-card:hover .resource-link::after {
+    transform: translate(2px, -2px);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 0 80px;
+    text-align: center;
+  }
+
+  .footer-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: var(--ink-mute);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* PRINT */
+  @media print {
+    body::before { display: none; }
+    .step-body { max-height: none !important; overflow: visible !important; }
+    .step { page-break-inside: avoid; border: 1px solid #ccc; }
+    .step-toggle { display: none; }
+    .progress-strip { display: none; }
+    .check-item { cursor: default; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Voor Vastgoed Cursisten · Editie 2026</div>
+    <h1>Bouw je eigen<br>AI Vastgoed <em>Mentor</em><br>in Claude of ChatGPT.</h1>
+    <p class="lead">Voor vastgoedbeleggers die AI serieus willen inzetten als 24/7 <strong>strategisch sparringpartner</strong>. Of je nu werkt met Claude of ChatGPT: de kracht zit niet in de tool, maar in hoe je je project en context opzet.</p>
+    <div class="meta-strip">
+      <div class="meta-item">
+        <div class="label">Doorlooptijd</div>
+        <div class="value">3–4 uur</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Stappen</div>
+        <div class="value">8</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Onderhoud</div>
+        <div class="value">Per kwartaal</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Niveau</div>
+        <div class="value">Beginner+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTEXT: BEFORE / AFTER -->
+<section class="section" style="padding-top:48px;"> 
+  <div class="container"> 
+    <div class="section-num">— Context</div> 
+    <h2>Zonder project vs. met project: waarom dit verschil zo groot is.</h2> 
+    <p class="section-intro">Dit werkt in zowel <strong>Claude</strong> als <strong>ChatGPT</strong>. De principes zijn identiek — alleen de interface verschilt. Het verschil zit <strong>niet</strong> in het AI-model, maar in de context die je opbouwt.</p>
+
+    <div class="matrix"> 
+      <div class="matrix-card"> 
+        <h3>Zonder project</h3> 
+        <div class="matrix-sub">Wat iedereen kent</div> 
+        <ul> 
+          <li>Generieke antwoorden ("Wikipedia-stijl")</li> 
+          <li>De AI kent jouw doelen en criteria niet</li> 
+          <li>Geen continuïteit tussen gesprekken</li> 
+          <li>Je herhaalt jezelf elke keer opnieuw</li> 
+        </ul> 
+      </div> 
+
+      <div class="matrix-card outside"> 
+        <h3>Met een project</h3> 
+        <div class="matrix-sub">Wat het kan zijn</div> 
+        <ul> 
+          <li>Advies op jouw cijfers, jouw regels, jouw strategie</li> 
+          <li>Je profiel + bestanden (knowledge) zijn altijd aanwezig</li> 
+          <li>Consistente sparring (continuïteit)</li> 
+          <li>Voelt als samenwerken met een adviseur</li> 
+        </ul> 
+      </div> 
+    </div> 
+
+    <div class="golden-rule" style="margin-top:22px;"> 
+      <div class="icon">Principe</div> 
+      <div><strong>Onthoud dit:</strong> het verschil zit niet tussen Claude en ChatGPT — het verschil zit tussen <strong>werken met context</strong> en <strong>werken zonder context</strong>.</div> 
+    </div> 
+  </div> 
+</section>
+
+<!-- PRE-SECTION: 3 LAYERS -->
+<section class="section">
+  <div class="container">
+    <div class="section-num">— Vooraf</div>
+    <h2>Begrijp eerst de drie lagen van een AI-project (Claude of ChatGPT).</h2>
+    <p class="section-intro">Voordat je begint: weet waar dingen horen. Dit voorkomt dat je later alles opnieuw moet doen. De grootste fout is alles in één super prompt proppen. Dit framework werkt in zowel Claude als ChatGPT — de namen van de knoppen verschillen, de lagen niet.</p>
+
+    <div class="layers">
+      <div class="layer-row head">
+        <div class="layer-name">Laag</div>
+        <div class="layer-desc">Wat hoort hier?</div>
+        <div class="layer-freq">Verandert</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">User preferences <code>account</code></div>
+        <div class="layer-desc">Persoonlijke feiten: naam, gezin, woonplaats, taal, communicatiestijl. Geldt voor álle chats.</div>
+        <div class="layer-freq">Zelden</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">Project instructions <code>= super prompt</code></div>
+        <div class="layer-desc">Rol, toon, methodiek, doelstellingen, beslisprofiel, output-format. Alleen geldend binnen dit project.</div>
+        <div class="layer-freq">Per kwartaal</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">Project knowledge <code>bestanden</code></div>
+        <div class="layer-desc">Industrie-onderzoek, financiële cijfers, panddossiers, coaching-materiaal, templates.</div>
+        <div class="layer-freq">Doorlopend</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">Chats <code>binnen project</code></div>
+        <div class="layer-desc">Concrete vragen, pandanalyses, sparring-sessies. Hier doe je het echte werk.</div>
+        <div class="layer-freq">Dagelijks</div>
+      </div>
+    </div>
+
+    <div class="golden-rule">
+      <div class="icon">Regel</div>
+      <div>Zet niets dubbel. Een feit dat in <strong>user preferences</strong> staat, hoeft niet in de super prompt herhaald te worden. Dubbel = ruis.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section">
+  <div class="container">
+    <div class="section-num">— Het stappenplan</div>
+    <h2>Acht stappen, in de juiste volgorde.</h2>
+    <p class="section-intro">Klik een stap aan om wat je doet én wat je kunt verwachten te zien. De volgorde matters: stap 2 vóór stap 3 voorkomt een generieke super prompt.</p>
+
+    <div class="steps">
+
+      <!-- STEP 1 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">01</div>
+          <div class="step-title">Vul eerst je user preferences</div>
+          <div class="step-time">15 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Ga naar <strong>Instellingen → Profiel → User preferences</strong>. Zet hier de feiten die voor alle gesprekken gelden, ongeacht het project.</p>
+              <ul>
+                <li>Wie je bent (leeftijd, partner, kinderen, woonplaats)</li>
+                <li>Taal en aanspreekvorm (Nederlands, jij-vorm, direct)</li>
+                <li>Beroep en context</li>
+                <li>Hoe je advies wilt krijgen (concreet, kritisch, geen open deuren)</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Een schone fundering waar de rest op bouwt. Alles wat hier staat hoef je niet meer in je super prompt te zetten.</p>
+              <div class="quote">"Daarom eerst: je super prompt blijft kort, gefocust op vastgoed, en je hoeft jezelf niet bij elk nieuw project opnieuw voor te stellen."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">02</div>
+          <div class="step-title">Doe macro-onderzoek <em>vóór</em> de super prompt</div>
+          <div class="step-time">30 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Open een <strong>gewone chat</strong> (nog buiten het project) en draai twee diepte-onderzoeken:</p>
+              <ul>
+                <li>NL vastgoedmarkt 2026: huurregulering, opkoopbescherming, box 3, financieringsklimaat</li>
+                <li>Macro-context: MKB in AI-first economie, demografie, rente, woningprognoses</li>
+              </ul>
+              <p>Sla beide op als losse bestanden (<code>.md</code> of <code>.pdf</code>).</p>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Twee documenten die straks in <strong>project knowledge</strong> belanden — niet in de instructies.</p>
+              <div class="quote">"Onderzoek vóór de prompt is contra-intuïtief, maar essentieel: zonder marktcontext stel je in stap 3 de verkeerde vragen aan jezelf."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">03</div>
+          <div class="step-title">Schrijf de super prompt via intake</div>
+          <div class="step-time">60–90 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Open een nieuwe chat en geef Claude deze opdracht:</p>
+              <div class="quote">"Help me een super prompt te schrijven voor een AI business mentor gespecialiseerd in vastgoedbeleggen. Stel mij eerst alle vragen die je nodig hebt om de prompt op maat te maken. Stel ze één voor één, geen lijstjes."</div>
+              <p>Claude stelt vanzelf de juiste vragen. Antwoord eerlijk en concreet.</p>
+              <div class="tip-box">
+                <span class="tip-label">Tip</span>Liever een hulpmiddel dat puur op prompt-bouw is gericht? Probeer <a href="https://www.promptcowboy.ai/" target="_blank" rel="noopener">Prompt Cowboy</a> — een gespecialiseerde prompt-generator die je daarna terug kunt brengen naar Claude.
+              </div>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Een intake van ~20-30 vragen, verdeeld over zes blokken:</p>
+              <ul>
+                <li><strong>Doelstellingen</strong> — €/maand, horizon, aantal panden</li>
+                <li><strong>Investeringscriteria</strong> — regio, type, yield, LTV, fiscaal</li>
+                <li><strong>Financiële situatie</strong> — buffer, vaste lasten, hypotheekruimte</li>
+                <li><strong>Kennis & netwerk</strong> — wat doe je zelf, wat besteed je uit</li>
+                <li><strong>Beslisprofiel</strong> — risico-grenzen, oude fouten, stop-criteria</li>
+                <li><strong>Mentor-stijl</strong> — toon, format, anti-patronen</li>
+              </ul>
+              <p>Eindresultaat: <code>superprompt_vastgoed.md</code> van 1-2 A4.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">04</div>
+          <div class="step-title">Maak je project aan (Claude of ChatGPT)</div>
+          <div class="step-time">5 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <ul>
+                <li>Maak een <strong>projectomgeving</strong> aan in je gekozen tool (<strong>Claude</strong> of <strong>ChatGPT</strong>)</li>
+                <li>Naam: bv. <em>"Vastgoed Mentor"</em></li>
+                <li>Plak je super prompt in de <strong>project-instructies</strong> (permanente rol & regels)</li>
+                <li>Zet een korte projectbeschrijving (1 zin): doel + doelgroep</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Een lege werkruimte met een scherp gedefinieerde mentor. Nog geen kennis — die voeg je in de volgende stap toe.</p>
+              <div class="quote">"Een project zonder knowledge is een mentor zonder geheugen. Niet doorgaan naar testen vóór stap 5 is afgerond."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">05</div>
+          <div class="step-title">Vul project knowledge met bestanden</div>
+          <div class="step-time">30 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Upload als bestanden (niet plakken in instructies):</p>
+              <ul>
+                <li>Beide marktonderzoeken uit stap 2</li>
+                <li>Persoonlijke vastgoed-snapshot — 1 pagina met huidige situatie</li>
+                <li>Optioneel: coaching-materiaal, checklists, templates</li>
+                <li>Optioneel: financiële doorrekening-template</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Een mentor die jouw context kent zonder dat je het bij elke vraag opnieuw moet uitleggen.</p>
+              <div class="quote">"Vuistregel: statisch & vaak nodig = bestand. Dynamisch & per chat anders = gewoon in de chat zetten."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">06</div>
+          <div class="step-title">Test met een echte vraag</div>
+          <div class="step-time">20 min</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Stel binnen het project één concrete vraag waar je nu écht mee zit:</p>
+              <ul>
+                <li>"Pand 2 zoeken of eerst JV-partner regelen?"</li>
+                <li>"Funda-URL X — pre-screen en Go/No-Go"</li>
+                <li>"Klopt mijn cashflowberekening op pand Y?"</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Toets op drie punten:</p>
+              <ul>
+                <li><strong>Toon</strong> — klopt het mentor-karakter?</li>
+                <li><strong>Diepgang</strong> — concreet of generiek?</li>
+                <li><strong>Geheugen</strong> — gebruikt hij de knowledge files?</li>
+              </ul>
+              <p>Stuur de super prompt bij waar nodig — dat is normaal in de eerste week.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">07</div>
+          <div class="step-title">Bepaal: binnen of buiten het project?</div>
+          <div class="step-time">Doorlopend</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner" style="grid-template-columns: 1fr;">
+            <div>
+              <div class="sub-label">De werkverdeling</div>
+              <p>Niet elke vraag hoort in je project. Binnen een project leest de AI eerdere chats mee — soms goed (continuïteit), soms slecht (de mentor wordt toegeeflijk omdat hij eerder al "ja" zei). Voor kritische reviews wil je een verse blik.</p>
+              <div class="matrix">
+                <div class="matrix-card">
+                  <h3>Binnen project</h3>
+                  <div class="matrix-sub">Continuïteit telt</div>
+                  <ul>
+                    <li>Concrete pandanalyses, cashflow, Go/No-Go</li>
+                    <li>Vervolg op eerder besproken pand</li>
+                    <li>Sparring binnen lopende strategie</li>
+                    <li>Alles waar de knowledge-files relevant zijn</li>
+                  </ul>
+                </div>
+                <div class="matrix-card outside">
+                  <h3>Buiten project</h3>
+                  <div class="matrix-sub">Verse blik nodig</div>
+                  <ul>
+                    <li>Super prompt of memory verbeteren</li>
+                    <li>Second opinion op beslissing die mentor al steunde</li>
+                    <li>Strategische heroriëntatie</li>
+                    <li>Jaarlijkse portfolio-review</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step">
+        <div class="step-head" onclick="toggleStep(this)">
+          <div class="step-number">08</div>
+          <div class="step-title">Plan kwartaal-onderhoud</div>
+          <div class="step-time">30 min / kwartaal</div>
+          <div class="step-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div>
+              <div class="sub-label">Wat je doet</div>
+              <p>Zet in je agenda: elk kwartaal een evaluatieronde.</p>
+              <ul>
+                <li>Kloppen de doelstellingen nog?</li>
+                <li>Zijn drempelwaarden veranderd? (buffer, cashflow)</li>
+                <li>Marktontwikkelingen die in knowledge moeten?</li>
+                <li>Heeft de mentor je te makkelijk gelijk gegeven?</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sub-label">Wat je kunt verwachten</div>
+              <p>Een prompt die meegroeit met je portefeuille. Pand 2 gekocht? Aanpassen. Wetswijziging box 3? Aanpassen.</p>
+              <div class="quote">"De super prompt is een levend document. Een versie van 3 maanden geleden klopt zelden nog volledig."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- QUESTION QUALITY -->
+<section class="section"> 
+  <div class="container"> 
+    <div class="section-num">— Praktijk</div> 
+    <h2>Het verschil zit in je vraag.</h2> 
+    <p class="section-intro">Gebruik dit mini-heuristiek: <strong>hoe specifieker jouw input</strong> (prijs, locatie, huur, risico’s), hoe scherper en bruikbaarder het antwoord — in Claude én in ChatGPT.</p> 
+
+    <div class="matrix"> 
+      <div class="matrix-card"> 
+        <h3>❌ Zwakke vraag</h3> 
+        <div class="matrix-sub">Algemeen → generiek antwoord</div> 
+        <ul> 
+          <li>“Is Rotterdam een goede stad om in te investeren?”</li> 
+          <li>“Wat vind je van kamerverhuur?”</li> 
+        </ul> 
+      </div> 
+
+      <div class="matrix-card outside"> 
+        <h3>✅ Sterke vraag</h3> 
+        <div class="matrix-sub">Specifiek → advies op maat</div> 
+        <ul> 
+          <li>“Appartement <strong>€220k</strong>, <strong>4 kamers</strong>, label <strong>D</strong>. Markt-huur <strong>€625/kamer</strong>. Past dit bij mijn criteria en wat zijn de top-3 risico’s?”</li> 
+          <li>“Geef een Go/No-Go met aannames, en stel daarna 5 vragen die je nog nodig hebt.”</li> 
+        </ul> 
+      </div> 
+    </div> 
+
+    <div class="tip-box" style="margin-top:18px;"> 
+      <span class="tip-label">Tip</span> 
+      Voeg altijd één zin toe met je gewenste output: “Geef me een tabel met aannames + 3 scenario’s + jouw advies.” 
+    </div> 
+  </div> 
+</section>
+
+<!-- MISTAKES -->
+<section class="section">
+  <div class="container">
+    <div class="section-num">— Vermijden</div>
+    <h2>Zes fouten die ik je voor wil zijn.</h2>
+    <p class="section-intro">De meest gemaakte missers van mensen die te enthousiast beginnen zonder de setup-volgorde aan te houden.</p>
+
+    <div class="mistakes">
+      <div class="mistake">
+        <div class="mistake-num">— Fout I</div>
+        <h4>Persoonlijke feiten in de super prompt</h4>
+        <p>Naam, woonplaats, kapitaal — hoort in user preferences of knowledge files, niet in instructies.</p>
+      </div>
+      <div class="mistake">
+        <div class="mistake-num">— Fout II</div>
+        <h4>Onderzoeksrapporten plakken in instructies</h4>
+        <p>Maakt instructies onleesbaar en verwart de mentor. Doe als bestand in knowledge.</p>
+      </div>
+      <div class="mistake">
+        <div class="mistake-num">— Fout III</div>
+        <h4>Geen concrete doelstelling</h4>
+        <p>Zonder € en datum kan geen mentor toetsen of advies je dichterbij brengt.</p>
+      </div>
+      <div class="mistake">
+        <div class="mistake-num">— Fout IV</div>
+        <h4>Geen test-vraag stellen</h4>
+        <p>Je weet pas of de prompt werkt als hij een echte case heeft gedraaid.</p>
+      </div>
+      <div class="mistake">
+        <div class="mistake-num">— Fout V</div>
+        <h4>Nooit evalueren</h4>
+        <p>Een prompt van 3 maanden geleden klopt zelden nog. Kwartaal-ritme houdt 'm scherp.</p>
+      </div>
+      <div class="mistake">
+        <div class="mistake-num">— Fout VI</div>
+        <h4>Alles binnen het project doen</h4>
+        <p>Second opinions horen buiten — anders krijg je een mentor die meebeweegt met eerdere antwoorden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="section">
+  <div class="container">
+    <div class="section-num">— Eindstaat</div>
+    <h2>Vink af wanneer je klaar bent.</h2>
+    <p class="section-intro">Klik items aan om je voortgang bij te houden. De staat blijft bewaard zolang je deze pagina open hebt.</p>
+
+    <div class="progress-strip">
+      <div class="progress-label">Voortgang</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-count" id="progressCount">0 / 8</div>
+    </div>
+
+    <div class="checklist" id="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">User preferences ingevuld</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Marktonderzoek NL 2026 opgeslagen als bestand</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Macro-onderzoek MKB / AI-economie opgeslagen</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Super prompt geschreven via intake</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Project aangemaakt, super prompt als instructies</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Knowledge gevuld met onderzoek + persoonlijke snapshot</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Eerste test-chat afgerond, prompt bijgesteld</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="check-label">Kwartaal-evaluatie ingepland in agenda</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section">
+  <div class="container">
+    <div class="section-num">— Hulpbronnen</div>
+    <h2>Extra tools, voor wie meer wil.</h2>
+    <p class="section-intro">Externe hulpmiddelen die het bouwen en verfijnen van prompts versnellen. Geen verplichte stop — alleen als je het er uit wilt halen.</p>
+
+    <div class="tip-box" style="margin-top:16px;">
+      <span class="tip-label">Tool-onafhankelijk</span>
+      Gebruik je ChatGPT i.p.v. Claude? Houd dezelfde structuur aan: <strong>instructies</strong> (rol & regels) + <strong>knowledge</strong> (bestanden/gegevens) + <strong>gesprekken</strong> (cases).
+    </div>
+
+    <div class="resources">
+      <a href="https://www.promptcowboy.ai/" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-tag">Prompt Generator</span>
+        <h3>Prompt Cowboy</h3>
+        <p>Gespecialiseerde prompt-generator. Handig als je hulp wil bij het bouwen of verbeteren van prompts buiten Claude om. Resultaat plak je terug in je super prompt.</p>
+        <div class="resource-link">promptcowboy.ai</div>
+      </a>
+      <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-tag">Documentatie</span>
+        <h3>Claude Prompt Engineering Guide</h3>
+        <p>Officiële Anthropic-documentatie over hoe je effectieve prompts schrijft. Diepgaander dan een gemiddelde tutorial, blijft toepasbaar.</p>
+        <div class="resource-link">docs.claude.com</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-mark">✦</div>
+    <p class="footer-text">Een prompt is geen einddoel. Een prompt is gereedschap. Het echte werk begint op het moment dat je de eerste pandanalyse erin gooit.<br><br>Succes met bouwen.</p>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  function toggleStep(headEl) {
+    const step = headEl.parentElement;
+    step.classList.toggle('open');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.check-item');
+    const checked = document.querySelectorAll('.check-item.checked').length;
+    const total = items.length;
+    const pct = (checked / total) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = checked + ' / ' + total;
+  }
+
+  // Open first step by default for preview
+  document.addEventListener('DOMContentLoaded', () => {
+    const firstStep = document.querySelector('.step');
+    if (firstStep) firstStep.classList.add('open');
+  });
+</script>
+</body>
+</html>
